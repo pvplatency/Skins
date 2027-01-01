@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.latency.skins.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "accessor.GameProfileAccessor",
+    "ServerPlayerEntityMixin",
+    "accessor.MinecraftClientAuthAccessor",
+    "accessor.YggdrasilUserApiServiceAccessor"
+  ],
+  "client": [
+    "EntityGuiRenderStateMixin",
+    "PictureInPictureRendererMixin",
+    "MinecraftClientMixin",
+    "PlayerEntityMixin",
+    "QuickplayMixin",
+    "accessor.EntityRenderDispatcherAccessor",
+    "accessor.GameMenuScreenAccessor",
+    "accessor.MinecraftClientAccessor",
+    "accessor.ToastManagerAccessor",
+    "compat.EMFMathMixin",
+    "compat.ETFPlayerTextureMixin",
+    "compat.WaveyCapesLayerMixin",
+    "screen.AccessibilityOnboardingScreenMixin",
+    "screen.GameMenuScreenMixin",
+    "screen.ScreenMixin",
+    "screen.TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

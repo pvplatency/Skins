@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "skins",
+  "version": "${mod_version}",
+  "name": "Skins",
+  "description": "Choose and change your skin in-game",
+  "authors": [
+    "pvplatency"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/skins/icon.png",
+  "accessWidener": "skins.classtweaker",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.latency.skins.Skins"
+    ],
+    "client": [
+      "dev.latency.skins.client.SkinsClient"
+    ],
+    "modmenu": [
+      "dev.latency.skins.compat.ModMenuCompat"
+    ],
+    "fabric-client-gametest": [
+      "dev.latency.skins.gametest.client.SkinsClientGameTests"
+    ]
+  },
+  "mixins": [
+    "skins.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${target_loader}",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "${target_yacl}",
+    "minecraft": "${target_minecraft}"
+  },
+  "suggests": {
+    "capes": "*"
+  }
+}
