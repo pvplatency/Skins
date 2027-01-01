@@ -1,0 +1,78 @@
+package dev.latency.skins.client.skin;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.latency.skins.Skins;
+import dev.latency.skins.api.MojangSkinAPI;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.resources.Identifier;
+
+public class UUIDSkin extends UrlSkin {
+    public static final Identifier SERIALIZATION_ID = Skins.id("uuid");
+
+    public static final MapCodec<UUIDSkin> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.STRING.fieldOf("uuid").forGetter(skin -> skin.uuid.toString()),
+            Codec.STRING.optionalFieldOf("model").forGetter(skin -> Optional.ofNullable(skin.model))
+    ).apply(instance, (uuid, model) -> new UUIDSkin(UUID.fromString(uuid), model.orElse(null))));
+
+    protected UUID uuid;
+
+    public UUIDSkin(UUID uuid, @Nullable String model) {
+        super(model);
+        this.uuid = uuid;
+    }
+
+    protected UUIDSkin(@Nullable String model) {
+        super(model);
+    }
+
+    @Override
+    protected Object getTextureUniqueness() {
+        return uuid;
+    }
+
+    @Override
+    protected @Nullable NativeImage loadImage() {
+        var profile = MojangSkinAPI.getPlayerSkinTexture(uuid.toString());
+
+        if (profile.skinURL() == null) {
+            return null;
+        }
+
+        url = profile.skinURL();
+        if (model == null) {
+            model = profile.modelType();
+            cacheModel();
+        }
+
+        return super.loadImage();
+    }
+
+    @Override
+    public Identifier getSerializationId() {
+        return SERIALIZATION_ID;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        UUIDSkin uuidSkin = (UUIDSkin) o;
+
+        return Objects.equals(uuid, uuidSkin.uuid) && super.equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = super.hashCode();
+        result = 31 * result + (uuid != null ? uuid.hashCode() : 0);
+        return result;
+    }
+}
