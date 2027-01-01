@@ -1,0 +1,72 @@
+package dev.latency.skins.client.gui.widgets.buttons;
+
+import net.minecraft.client.gui.ActiveTextCollector;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+
+public class IconButtonWidget extends Button {
+    public final int iconWidth;
+    public final int iconHeight;
+    protected final Identifier iconTexture;
+    protected final int iconU;
+    protected final int iconV;
+    protected final int iconDisabledVOffset;
+    protected final int iconTextureWidth;
+    protected final int iconTextureHeight;
+    private final int iconXOffset;
+    private final int iconYOffset;
+
+    public IconButtonWidget(int x, int y, int width, int height, int iconU, int iconV, int iconXOffset, int iconYOffset, int iconDisabledVOffset, int iconWidth, int iconHeight, int iconTextureWidth, int iconTextureHeight, Identifier iconTexture, Button.OnPress onPress) {
+        super(x, y, width, height, Component.nullToEmpty(""), onPress, DEFAULT_NARRATION);
+        this.iconTextureWidth = iconTextureWidth;
+        this.iconTextureHeight = iconTextureHeight;
+        this.iconU = iconU;
+        this.iconV = iconV;
+        this.iconDisabledVOffset = iconDisabledVOffset;
+        this.iconTexture = iconTexture;
+        this.iconXOffset = iconXOffset;
+        this.iconYOffset = iconYOffset;
+        this.iconWidth = iconWidth;
+        this.iconHeight = iconHeight;
+    }
+
+    //? if >=26.4 {
+    @Override
+    protected void extractContents(GuiGraphicsExtractor context) {
+        boolean hovered = context.containsPointInScissor(context.mouseX(), context.mouseY()) && this.areCoordinatesInRectangle(context.mouseX(), context.mouseY());
+    //?} else {
+    /*@Override
+    protected void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        boolean hovered = this.isHovered;
+    *///?}
+        this.extractDefaultSprite(context);
+        context.blit(
+                GuiPipeline.TEXTURED,
+                this.iconTexture,
+                this.getIconX(),
+                this.getIconY(),
+                this.iconU,
+                this.iconV + (active ? (hovered ? 16 : 0) : this.iconDisabledVOffset),
+                this.iconWidth,
+                this.iconHeight,
+                this.iconTextureWidth,
+                this.iconTextureHeight
+        );
+    }
+
+    @Override
+    public void extractScrollingStringOverContents(ActiveTextCollector activeTextCollector, Component component, int color) {
+        super.extractScrollingStringOverContents(activeTextCollector, component, color);
+    }
+
+    int getIconX() {
+        return this.getX() + (this.width / 2 - this.iconWidth / 2) + this.iconXOffset;
+    }
+
+    int getIconY() {
+        return this.getY() + this.iconYOffset;
+    }
+}
